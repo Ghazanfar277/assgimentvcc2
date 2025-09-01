@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shining Header Hospital Bill</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://t4.ftcdn.net/jpg/05/79/48/43/360_F_579484323_waaeF98BnKROG1Ez3iMVbkavZrPToMut.jpg');
+            background-size: cover;
+            animation: backgroundAnimation 10s infinite linear;
+        }
+
+        @keyframes backgroundAnimation {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 100% 0%;
+            }
+        }
+
+        #bill-container {
+            background-color: rgba(255, 255, 255, 0.7);
+            width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #007BFF;
+            margin-bottom: 10px;
+            position: relative;
+            text-align: center;
+        }
+
+        h1::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #007BFF, transparent);
+            bottom: -7px;
+            left: 0;
+            animation: shine 2s linear infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #bill-summary {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="bill-container">
+        <h1>Humas Hospital</h1>
+        <label for="patient-name">Patient Name:</label>
+        <input type="text" id="patient-name">
+
+        <label for="patient-age">Age:</label>
+        <input type="number" id="patient-age">
+
+        <label for="patient-address">Address:</label>
+        <input type="text" id="patient-address">
+
+        <label for="doctor-fees">Doctor Fees:</label>
+        <input type="number" id="doctor-fees">
+
+        <label for="services">Medical Services (comma-separated):</label>
+        <input type="text" id="services">
+
+        <label for="costs">Costs (comma-separated):</label>
+        <input type="text" id="costs">
+
+        <button onclick="generateBill()">Generate Bill</button>
+
+        <div id="bill-summary">
+            <h2>Total Bill Summary</h2>
+            <p id="patient-summary"></p>
+            <p id="age-summary"></p>
+            <p id="address-summary"></p>
+            <p id="doctor-fees-summary"></p>
+            <p id="services-summary"></p>
+            <p id="costs-summary"></p>
+            <p id="total-summary"></p>
+        </div>
+    </div>
+
+    <script>
+        function generateBill() {
+            const patientName = document.getElementById("patient-name").value;
+            const patientAge = document.getElementById("patient-age").value;
+            const patientAddress = document.getElementById("patient-address").value;
+            const doctorFees = parseFloat(document.getElementById("doctor-fees").value);
+            const services = document.getElementById("services").value.split(",");
+            const costs = document.getElementById("costs").value.split(",").map(cost => parseFloat(cost.trim()));
+
+            const totalCost = costs.reduce((acc, cost) => acc + cost, 0);
+            const totalBill = totalCost + doctorFees;
+
+            document.getElementById("patient-summary").textContent = `Patient Name: ${patientName}`;
+            document.getElementById("age-summary").textContent = `Age: ${patientAge}`;
+            document.getElementById("address-summary").textContent = `Address: ${patientAddress}`;
+            document.getElementById("doctor-fees-summary").textContent = `Doctor Fees: $${doctorFees.toFixed(2)}`;
+            document.getElementById("services-summary").textContent = `Services: ${services.join(", ")}`;
+            document.getElementById("costs-summary").textContent = `Costs: ${costs.map(cost => `$${cost.toFixed(2)}`).join(", ")}`;
+            document.getElementById("total-summary").textContent = `Total Bill: $${totalBill.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
